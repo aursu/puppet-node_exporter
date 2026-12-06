@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## Release 0.3.0
+
+**Features**
+
+- New class `node_exporter::smartctl`: installs the upstream smartctl_exporter (0.15.0) from its
+  GitHub release with the digest verified, like node_exporter, and runs `smartctl_exporter.service`
+  as root (raw disk access) with a read-only filesystem, on port 9633. Parameters for the listen
+  addresses, the read interval, the power-mode check, the disks and extra flags; installs
+  smartmontools unless told not to.
+
 ## Release 0.2.0
 
 **Features**
