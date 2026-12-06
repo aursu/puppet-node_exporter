@@ -121,6 +121,26 @@ Example alerts:
       {{ end }}
 ```
 
+### Disk health: smartctl_exporter
+
+```puppet
+class { 'node_exporter::smartctl':
+  listen_address => ['10.0.0.5'],
+}
+```
+
+installs [smartctl_exporter](https://github.com/prometheus-community/smartctl_exporter) 0.15.0 the
+same way (digest from `data/common.yaml`, one directory per version, `/usr/local/bin` link) and runs
+`smartctl_exporter.service` on port 9633. It reads every disk smartctl finds every 60 s
+(`devices` limits it) and never wakes a disk in standby. smartctl needs raw access to the disks, so
+the service runs as root, with a read-only filesystem and no new privileges. The smartmontools
+package is installed unless `manage_smartmontools` is false.
+
+Only for hosts with physical disks, and not on a Kubernetes node that already runs the
+smartctl-exporter DaemonSet on the same port. The metrics (`smartctl_device_attribute`,
+`smartctl_device_smart_status`, `smartctl_device_media_errors`, ...) are the exporter's own; rules and
+dashboards written for the Helm chart work unchanged when the scrape job carries the same name.
+
 ## Reference
 
 See the `@param` documentation in the manifests (`pdk bundle exec puppet strings`).

@@ -17,3 +17,12 @@
 node_exporter::checksums:
   node_exporter-1.12.1.linux-amd64.tar.gz: 'b51d8a76aa2a9156a55d501aca6276fae09e262259a5e4e831d2c2222f084e63'
   node_exporter-1.12.1.linux-arm64.tar.gz: 'ad35b605f9954b9f1ffddf5ba054bdc5a98d790b9eae5291e1eeb83f1ecbd0e7'
+
+# smartctl_exporter (node_exporter::smartctl). How these were established (2026-12-06,
+# smartctl_exporter 0.15.0, released 2026-10-07): sha256sums.txt of the GitHub release; the same
+# version runs in the prometheus-community Helm chart's image on our clusters. Not yet hashed
+# independently. Same limits as above; bumping node_exporter::smartctl::version REQUIRES the entries
+# for the new assets.
+node_exporter::smartctl::checksums:
+  smartctl_exporter-0.15.0.linux-amd64.tar.gz: '32ff269f2ca5708e2aa8209c715192efcc32f87bd575cae50a76d391a484976e'
+  smartctl_exporter-0.15.0.linux-arm64.tar.gz: '9a870fe6401748f51f5edcd73057f1c90c0b975f1f48d986eacc61443320276c'
